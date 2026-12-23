@@ -93,7 +93,7 @@ def load_cuad_archive(path: Path) -> list[dict[str, Any]]:
     with zipfile.ZipFile(path) as archive:
         candidates = [
             item for item in archive.infolist()
-            if item.filename.lower().endswith(".json") and item.file_size > 1000
+            if item.filename.lower().endswith(".json")
         ]
         candidates.sort(key=lambda item: item.file_size, reverse=True)
         for item in candidates:
