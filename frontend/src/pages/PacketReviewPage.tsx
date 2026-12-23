@@ -110,7 +110,7 @@ export default function PacketReviewPage() {
         <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-mono text-fp-accent font-bold">
           <GitCompareArrows className="w-4 h-4" /> Multi-document evidence review
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-fp-text tracking-tight">Contract Packet Review</h1>
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-fp-text tracking-tight">Compare documents</h1>
         <p className="max-w-3xl text-sm sm:text-base text-fp-muted leading-relaxed">
           Compare related agreements, schedules and side letters. FP.ai extracts a small set of explicit terms from each document and shows where their stated values differ, with the source wording beside each one.
         </p>
