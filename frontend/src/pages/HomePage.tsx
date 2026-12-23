@@ -90,7 +90,7 @@ export default function HomePage() {
           style={{ transformPerspective: 1400, transformStyle: 'preserve-3d' }}
           aria-label="Interactive three-dimensional contract review preview"
         >
-          <div className="absolute -inset-5 rounded-[2rem] bg-emerald-900/20 blur-2xl" />
+          <div className="absolute -inset-5 rounded-[2rem] bg-[#142342]/10 blur-2xl" />
           <div className="fp-depth-card relative overflow-hidden rounded-2xl border border-[#26385D] bg-[#142342] p-4 sm:p-6">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2.5">
@@ -231,7 +231,7 @@ export default function HomePage() {
       </section>
 
       <section className="relative overflow-hidden rounded-2xl border border-fp-border bg-fp-card px-6 py-10 text-center sm:px-10">
-        <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-emerald-900/20 blur-3xl" />
+        <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#142342]/10 blur-3xl" />
         <ShieldCheck className="relative mx-auto mb-4 h-9 w-9 text-fp-accent" />
         <h2 className="relative text-2xl font-semibold tracking-tight text-fp-text sm:text-3xl">Know what you are agreeing to.</h2>
         <p className="relative mx-auto mt-3 max-w-xl text-sm leading-6 text-fp-muted">
