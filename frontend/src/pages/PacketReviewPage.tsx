@@ -160,7 +160,7 @@ export default function PacketReviewPage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <div className="card p-3"><div className="text-2xl font-black text-fp-text">{result.summary.documents}</div><div className="text-[10px] uppercase tracking-wider text-fp-muted">Documents</div></div>
             <div className="card p-3"><div className="text-2xl font-black text-fp-text">{result.summary.explicit_terms_found}</div><div className="text-[10px] uppercase tracking-wider text-fp-muted">Terms extracted</div></div>
-            <div className="card p-3"><div className="text-2xl font-black text-amber-300">{result.summary.term_variations}</div><div className="text-[10px] uppercase tracking-wider text-fp-muted">Term variations</div></div>
+            <div className="card p-3"><div className="text-2xl font-black text-amber-900">{result.summary.term_variations}</div><div className="text-[10px] uppercase tracking-wider text-fp-muted">Term variations</div></div>
             <div className="card p-3"><div className="text-2xl font-black text-fp-text">{result.summary.hierarchy_clauses_found}</div><div className="text-[10px] uppercase tracking-wider text-fp-muted">Precedence references</div></div>
           </div>
 
@@ -178,7 +178,7 @@ export default function PacketReviewPage() {
             </div>
             {result.variations.length === 0 ? (
               <div className="card flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-emerald-300 shrink-0" />
+                <CheckCircle2 className="w-5 h-5 text-emerald-800 shrink-0" />
                 <div><p className="text-sm font-semibold text-fp-text">No differences detected in the terms this scan knows how to extract.</p><p className="text-xs text-fp-muted mt-1">This is not proof that the packet is consistent. The coverage limits below still apply.</p></div>
               </div>
             ) : result.variations.map((variation) => (
@@ -219,7 +219,7 @@ export default function PacketReviewPage() {
           )}
 
           <div className="card space-y-2">
-            <div className="flex items-center gap-2"><ShieldAlert className="w-4 h-4 text-amber-300" /><h2 className="text-sm font-bold text-fp-text">Coverage and limitations</h2></div>
+            <div className="flex items-center gap-2"><ShieldAlert className="w-4 h-4 text-amber-900" /><h2 className="text-sm font-bold text-fp-text">Coverage and limitations</h2></div>
             <p className="text-xs text-fp-muted">{result.coverage.warning}</p>
             <p className="text-[11px] text-fp-muted">Method: {result.coverage.method}.</p>
             <ul className="list-disc pl-5 text-xs text-fp-muted space-y-1">{result.coverage.not_checked.map((item) => <li key={item}>{item}</li>)}</ul>
