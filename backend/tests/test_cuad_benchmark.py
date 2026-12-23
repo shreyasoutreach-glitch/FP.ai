@@ -6,6 +6,7 @@ import zipfile
 from evaluation.evaluate_cuad import (
     answer_spans,
     category_from_qa,
+    canonical_category,
     load_cuad_archive,
     metrics,
 )
@@ -64,3 +65,11 @@ def test_loader_finds_squad_json_inside_cuad_zip(tmp_path):
     with zipfile.ZipFile(archive_path, "w") as archive:
         archive.writestr("CUAD_v1.json", json.dumps(payload))
     assert load_cuad_archive(archive_path)[0]["title"] == "Example"
+
+
+
+def test_cuad_category_mapping_is_case_insensitive():
+    assert canonical_category("Change Of Control") == "Change of Control"
+    assert canonical_category("Ip Ownership Assignment") == "IP Ownership Assignment"
+    assert canonical_category("Cap On Liability") == "Cap on Liability"
+    assert canonical_category("Unmapped Category") is None
