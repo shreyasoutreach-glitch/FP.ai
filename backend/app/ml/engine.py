@@ -14,6 +14,7 @@ import json
 import math
 import logging
 import asyncio
+from functools import lru_cache
 from typing import List, Dict, Any, Optional, Tuple
 from dataclasses import dataclass, asdict, field
 
@@ -28,6 +29,12 @@ from app.core.knowledge_base import (
 )
 
 logger = logging.getLogger("fpai.ml")
+
+
+@lru_cache(maxsize=4096)
+def _compile_phrase_pattern(phrase: str) -> re.Pattern[str]:
+    normalized = re.sub(r"\\s+", " ", phrase).strip().casefold()
+    return re.compile(r"(?<!\\w)" + re.escape(normalized) + r"(?!\\w)")
 
 
 @dataclass
@@ -277,13 +284,9 @@ class FPMLEngine:
         for pattern in CLAUSE_KNOWLEDGE_BASE:
             matched_in_pattern: list[str] = []
             for phrase in pattern.red_flag_phrases:
-                normalized_phrase = re.sub(r"\s+", " ", phrase).strip().casefold()
-                if not normalized_phrase:
+                if not phrase.strip():
                     continue
-                phrase_regex = (
-                    r"(?<!\w)" + re.escape(normalized_phrase) + r"(?!\w)"
-                )
-                if re.search(phrase_regex, normalized_text):
+                if _compile_phrase_pattern(phrase).search(normalized_text):
                     matched_in_pattern.append(phrase)
 
             if not matched_in_pattern:
