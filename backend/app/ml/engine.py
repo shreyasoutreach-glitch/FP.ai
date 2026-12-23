@@ -91,7 +91,7 @@ class DocumentAnalysis:
 
 class FPMLEngine:
     """
-    Fine Print ML Engine.
+    FP.Ai Review Engine.
     Employs unsupervised machine learning, anomaly detection, statistical NLP,
     and a deep statutory knowledge base to expose hidden fine-print traps.
     """
