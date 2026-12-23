@@ -269,7 +269,7 @@ class FPMLEngine:
         Matching uses word boundaries so a short token cannot trigger inside a
         different word. This remains a screening rule, not a legal conclusion.
         """
-        normalized_text = re.sub(r"\\s+", " ", text).strip().casefold()
+        normalized_text = re.sub(r"\s+", " ", text).strip().casefold()
         best_pattern: Optional[ClausePattern] = None
         best_score = 0.0
         best_flags: list[str] = []
@@ -277,11 +277,11 @@ class FPMLEngine:
         for pattern in CLAUSE_KNOWLEDGE_BASE:
             matched_in_pattern: list[str] = []
             for phrase in pattern.red_flag_phrases:
-                normalized_phrase = re.sub(r"\\s+", " ", phrase).strip().casefold()
+                normalized_phrase = re.sub(r"\s+", " ", phrase).strip().casefold()
                 if not normalized_phrase:
                     continue
                 phrase_regex = (
-                    r"(?<!\\w)" + re.escape(normalized_phrase) + r"(?!\\w)"
+                    r"(?<!\w)" + re.escape(normalized_phrase) + r"(?!\w)"
                 )
                 if re.search(phrase_regex, normalized_text):
                     matched_in_pattern.append(phrase)
