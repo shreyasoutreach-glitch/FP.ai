@@ -173,13 +173,13 @@ export default function AnalysisPage() {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              className="card border-red-800/60 bg-red-950/20 text-center space-y-4 p-8"
+              className="card border-red-200 bg-red-50 text-center space-y-4 p-8"
             >
-              <div className="w-12 h-12 rounded-full bg-red-900/30 border border-red-700/50 flex items-center justify-center mx-auto text-red-400">
+              <div className="w-12 h-12 rounded-full bg-red-50 border border-red-200 flex items-center justify-center mx-auto text-red-800">
                 <AlertCircle className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="font-bold text-red-300 text-lg">Analysis Pipeline Interrupted</h3>
+                <h3 className="font-bold text-red-900 text-lg">Analysis Pipeline Interrupted</h3>
                 <p className="text-xs text-fp-muted mt-1 max-w-md mx-auto">{errorMsg}</p>
               </div>
               <div className="flex items-center justify-center gap-3 pt-2">
@@ -285,7 +285,7 @@ export default function AnalysisPage() {
                         setFile(null)
                         setFileText('')
                       }}
-                      className="text-fp-muted hover:text-red-400 p-2 rounded-lg hover:bg-red-950/30 transition-colors"
+                      className="text-fp-muted hover:text-red-400 p-2 rounded-lg hover:bg-red-50 transition-colors"
                       title="Remove file"
                     >
                       <X className="w-4 h-4" />
