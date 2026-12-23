@@ -99,7 +99,7 @@ export default function IntegrityAuditPanel({ audit }: { audit?: IntegrityAudit 
           </div>
         ) : (
           <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3">
-            <AlertCircle className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
+            <AlertCircle className="w-5 h-5 text-amber-900 shrink-0 mt-0.5" />
             <div>
               <div className="text-sm font-semibold text-amber-900">
                 {reviewCount > 0 ? 'Resolve or verify the structural flags before relying on this copy' : 'Check the external material referenced by this agreement'}
