@@ -151,7 +151,12 @@ def test_detects_conflicting_terms_inside_one_document_with_both_evidence_spans(
                 "Either party may terminate by giving thirty days written notice. "
                 "The employee must give sixty days written notice before resignation."
             ),
-        }
+        },
+        {
+            "id": "side-letter",
+            "name": "Side Letter",
+            "text": "This side letter addresses payment timing only.",
+        },
     ]
     result = compare_contract_packet(docs)
     variation = next(
