@@ -222,10 +222,10 @@ export default function KnowledgePage() {
   }
 
   const riskBadgeClass: Record<string, string> = {
-    critical: 'bg-red-950 text-red-400 border-red-800',
-    high: 'bg-orange-950 text-orange-400 border-orange-800',
+    critical: 'bg-red-50 text-red-800 border-red-200',
+    high: 'bg-orange-50 text-orange-800 border-orange-200',
     medium: 'bg-yellow-950 text-yellow-400 border-yellow-800',
-    low: 'bg-green-950 text-green-400 border-green-800',
+    low: 'bg-emerald-50 text-emerald-800 border-emerald-200',
   }
 
   return (
@@ -302,9 +302,9 @@ export default function KnowledgePage() {
             className={clsx(
               'rounded-xl border p-4 space-y-3.5 transition-all',
               simulationResult.riskLevel === 'critical'
-                ? 'border-red-800/60 bg-red-950/20'
+                ? 'border-red-200 bg-red-50'
                 : simulationResult.riskLevel === 'high'
-                ? 'border-orange-800/60 bg-orange-950/20'
+                ? 'border-orange-200 bg-orange-50'
                 : 'border-fp-border bg-fp-surface/60'
             )}
           >
@@ -344,7 +344,7 @@ export default function KnowledgePage() {
                 {simulationResult.detectedKeywords.map((k, i) => (
                   <span
                     key={i}
-                    className="text-[11px] bg-red-950/50 border border-red-700/60 text-red-300 px-2 py-0.5 rounded font-mono"
+                    className="text-[11px] bg-red-50 border border-red-200 text-red-800 px-2 py-0.5 rounded font-mono"
                   >
                     "{k}"
                   </span>
@@ -373,12 +373,12 @@ export default function KnowledgePage() {
                 </p>
               </div>
 
-              <div className="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-3 space-y-1 flex flex-col justify-between">
+              <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-3 space-y-1 flex flex-col justify-between">
                 <div>
                   <span className="text-[10px] uppercase font-mono tracking-wider text-emerald-400 font-bold block flex items-center gap-1 mb-1">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Counter-Proposal / Redline
                   </span>
-                  <p className="text-xs text-emerald-200/90 leading-relaxed font-sans">
+                  <p className="text-xs text-emerald-900 leading-relaxed font-sans">
                     {simulationResult.redline}
                   </p>
                 </div>
@@ -541,13 +541,13 @@ export default function KnowledgePage() {
                       </div>
 
                       {/* Mitigation */}
-                      <div className="flex items-start gap-2.5 bg-emerald-950/20 border border-emerald-900/40 p-3 rounded-xl">
+                      <div className="flex items-start gap-2.5 bg-emerald-50 border border-emerald-200 p-3 rounded-xl">
                         <Shield className="w-4 h-4 text-green-400 shrink-0 mt-0.5" />
                         <div>
                           <span className="text-[10px] font-semibold text-green-400 uppercase tracking-wider font-mono block mb-0.5">
                             Recommended Redline & Negotiation Strategy
                           </span>
-                          <p className="text-xs text-emerald-200/90 leading-relaxed font-sans">
+                          <p className="text-xs text-emerald-900 leading-relaxed font-sans">
                             {entry.mitigation}
                           </p>
                         </div>
@@ -562,7 +562,7 @@ export default function KnowledgePage() {
                           {entry.red_flag_phrases.map((p) => (
                             <span
                               key={p}
-                              className="text-xs bg-red-950/40 border border-red-800/40 text-red-300 rounded px-2 py-0.5 font-mono"
+                              className="text-xs bg-red-50 border border-red-200 text-red-800 rounded px-2 py-0.5 font-mono"
                             >
                               "{p}"
                             </span>
