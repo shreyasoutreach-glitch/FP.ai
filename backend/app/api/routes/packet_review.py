@@ -1,5 +1,6 @@
 """Authenticated related-document packet review endpoint."""
 from fastapi import APIRouter, Depends, HTTPException
+from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -56,7 +57,7 @@ async def compare_packet(
             )
 
         try:
-            text, _pages = extract_text_from_bytes(bytes(doc.file_data), doc.original_name)
+            text, _pages = await run_in_threadpool(extract_text_from_bytes, bytes(doc.file_data), doc.original_name)
         except Exception as exc:
             raise HTTPException(
                 422, f"Could not re-read {doc.original_name}. Re-upload a readable copy."
@@ -82,6 +83,6 @@ async def compare_packet(
         )
 
     try:
-        return compare_contract_packet(packet)
+        return await run_in_threadpool(compare_contract_packet, packet)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
