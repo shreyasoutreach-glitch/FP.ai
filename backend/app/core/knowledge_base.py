@@ -138,6 +138,8 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
             "shall not accept employment with any competitor",
             "shall not join any competitor",
             "shall not work for any competitor",
+            "not to compete",
+            "not to join any competitor",
             "not compete after termination",
             "non-compete following termination",
             "post-termination non-compete",
