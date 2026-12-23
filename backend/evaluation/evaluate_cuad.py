@@ -301,6 +301,11 @@ def main() -> None:
         "macro_f1_full_pipeline": report["macro_f1_full_pipeline"],
         "macro_f1_rule_only": report["macro_f1_rule_only"],
         "gold_evidence_span_recall": report["gold_evidence_span_recall"],
+        "unmapped_category_counts": report["unmapped_category_counts"],
+        "per_category_full_pipeline": report["per_category_full_pipeline"],
+        "per_category_rule_only": report["per_category_rule_only"],
+        "false_positive_examples": report["false_positive_examples"][:8],
+        "false_negative_examples": report["false_negative_examples"][:8],
         "report": str(args.output),
     }, indent=2))
 
