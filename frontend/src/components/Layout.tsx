@@ -30,7 +30,7 @@ export default function Layout() {
               <Upload className="h-4 w-4" /><span className="hidden sm:inline">Review</span>
             </NavLink>
             <NavLink to="/packet-review" className={navCls}>
-              <GitCompareArrows className="h-4 w-4" /><span className="hidden sm:inline">Packet review</span>
+              <GitCompareArrows className="h-4 w-4" /><span className="hidden sm:inline">Compare</span>
             </NavLink>
             <NavLink to="/knowledge" className={navCls}>
               <BookOpen className="h-4 w-4" /><span className="hidden sm:inline">Reference library</span>
