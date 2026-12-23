@@ -6,6 +6,7 @@ from datetime import datetime
 from typing import List
 
 from fastapi import APIRouter, UploadFile, File, HTTPException, Depends, Request
+from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, delete
@@ -77,7 +78,7 @@ async def upload_document(
     # Extract before saving so corrupt, encrypted or image-only PDFs are not retained as usable uploads.
     try:
         from app.services.extractor import extract_text_from_bytes
-        extracted_text, page_count = extract_text_from_bytes(content, original_name)
+        extracted_text, page_count = await run_in_threadpool(extract_text_from_bytes, content, original_name)
     except Exception as e:
         logger.info("Upload extraction rejected for %s: %s", original_name, e)
         raise HTTPException(422, "Could not extract readable text. Check that the file is valid and that scanned PDFs have a text layer.")
