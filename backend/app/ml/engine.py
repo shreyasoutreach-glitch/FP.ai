@@ -33,8 +33,8 @@ logger = logging.getLogger("fpai.ml")
 
 @lru_cache(maxsize=4096)
 def _compile_phrase_pattern(phrase: str) -> re.Pattern[str]:
-    normalized = re.sub(r"\\s+", " ", phrase).strip().casefold()
-    return re.compile(r"(?<!\\w)" + re.escape(normalized) + r"(?!\\w)")
+    normalized = re.sub(r"\s+", " ", phrase).strip().casefold()
+    return re.compile(r"(?<!\w)" + re.escape(normalized) + r"(?!\w)")
 
 
 @dataclass
