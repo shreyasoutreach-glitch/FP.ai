@@ -5,18 +5,18 @@ export default {
     extend: {
       colors: {
         fp: {
-          bg: '#090d0b',
-          surface: '#101713',
-          card: '#141c17',
-          border: '#29372d',
-          accent: '#9ab99a',
-          'accent-glow': '#b2cbb0',
-          critical: '#dc7770',
-          high: '#d58b65',
-          medium: '#c7aa70',
-          low: '#8eae8c',
-          text: '#f0f2ed',
-          muted: '#9ba79b',
+          bg: '#F8F5EC',
+          surface: '#FFFDF8',
+          card: '#FFFFFF',
+          border: '#E7E0D3',
+          accent: '#142342',
+          'accent-glow': '#263B63',
+          critical: '#B42318',
+          high: '#B54708',
+          medium: '#946200',
+          low: '#24734B',
+          text: '#111827',
+          muted: '#626B78',
         }
       },
       fontFamily: {
