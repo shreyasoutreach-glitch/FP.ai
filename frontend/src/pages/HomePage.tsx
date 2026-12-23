@@ -94,7 +94,7 @@ export default function HomePage() {
           <div className="fp-depth-card relative overflow-hidden rounded-2xl border border-[#26385D] bg-[#142342] p-4 sm:p-6">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-fp-accent">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-[#E9EEF8]">
                   <FileText className="h-4 w-4" />
                 </div>
                 <div>
