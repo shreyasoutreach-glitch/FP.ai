@@ -21,11 +21,11 @@ def test_answer_spans_supports_squad_and_columnar_formats():
     columnar = {
         "answers": {
             "text": ["uncapped liability"],
-            "answer_start": [18],
+            "answer_start": [17],
         }
     }
     assert answer_spans(squad, context) == [(17, 35, "uncapped liability")]
-    assert answer_spans(columnar, context) == [(18, 36, "uncapped liability")]
+    assert answer_spans(columnar, context) == [(17, 35, "uncapped liability")]
 
 
 def test_empty_answers_are_a_negative_example():
