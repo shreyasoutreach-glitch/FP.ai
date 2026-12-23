@@ -1043,6 +1043,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
             "shall not assign this agreement",
             "may not assign this agreement",
             "neither party may assign",
+            "neither party shall assign",
             "no party may assign",
             "assignment requires prior written consent",
             "prior written consent is required for any assignment",
