@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { MotionConfig } from 'framer-motion'
 import { Routes, Route } from 'react-router-dom'
 import { LockKeyhole, Loader2 } from 'lucide-react'
 import Layout from '@/components/Layout'
@@ -53,6 +54,7 @@ function AccessGate({ children }: { children: ReactNode }) {
 
 export default function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <AccessGate>
       <Routes>
         <Route element={<Layout />}>
@@ -64,5 +66,6 @@ export default function App() {
         </Route>
       </Routes>
     </AccessGate>
+    </MotionConfig>
   )
 }
