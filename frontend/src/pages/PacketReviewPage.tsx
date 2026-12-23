@@ -112,7 +112,7 @@ export default function PacketReviewPage() {
         <p className="max-w-3xl text-sm sm:text-base text-fp-muted leading-relaxed">
           Compare related agreements, schedules and side letters. FP.ai extracts a small set of explicit terms from each document and shows where their stated values differ, with the source wording beside each one.
         </p>
-        <div className="rounded-xl border border-amber-800/40 bg-amber-950/20 p-3 text-xs text-amber-100/80">
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
           This is a comparison aid, not an automatic contradiction verdict. Different documents may intentionally cover different parties, periods or scopes. FP.ai will not guess which document overrides another.
         </div>
       </header>
@@ -141,7 +141,7 @@ export default function PacketReviewPage() {
                   <span className="block text-sm font-semibold text-fp-text break-words">{doc.original_name}</span>
                   <span className="block text-xs text-fp-muted mt-1">{doc.contract_type || 'Unknown type'} · {doc.file_type.toUpperCase()} · {Math.max(1, Math.round(doc.file_size / 1024))} KB</span>
                 </span>
-                <span className="text-[10px] text-emerald-300 uppercase tracking-wider font-bold">Analysed</span>
+                <span className="text-[10px] text-emerald-800 uppercase tracking-wider font-bold">Analysed</span>
               </label>
             ))}
           </div>
