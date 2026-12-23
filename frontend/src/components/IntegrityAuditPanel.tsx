@@ -36,8 +36,8 @@ const kindLabels: Record<string, string> = {
 
 function severityMeta(severity: string) {
   return severity === 'review'
-    ? { label: 'Review this', Icon: AlertTriangle, style: 'text-amber-300 bg-amber-950/40 border-amber-800/50' }
-    : { label: 'Context needed', Icon: Info, style: 'text-sky-300 bg-sky-950/40 border-sky-800/50' }
+    ? { label: 'Review this', Icon: AlertTriangle, style: 'text-amber-900 bg-amber-50 border-amber-200' }
+    : { label: 'Context needed', Icon: Info, style: 'text-sky-900 bg-sky-50 border-sky-200' }
 }
 
 export default function IntegrityAuditPanel({ audit }: { audit?: IntegrityAudit }) {
@@ -79,29 +79,29 @@ export default function IntegrityAuditPanel({ audit }: { audit?: IntegrityAudit 
             <div className="text-2xl font-black text-fp-text">{audit.summary.findings_total || 0}</div>
             <div className="text-[10px] uppercase tracking-wider text-fp-muted">Signals found</div>
           </div>
-          <div className="rounded-xl border border-amber-900/50 bg-amber-950/20 p-3">
-            <div className="text-2xl font-black text-amber-300">{reviewCount}</div>
+          <div className="rounded-xl border border-amber-200 bg-amber-50 p-3">
+            <div className="text-2xl font-black text-amber-900">{reviewCount}</div>
             <div className="text-[10px] uppercase tracking-wider text-fp-muted">Needs review</div>
           </div>
-          <div className="rounded-xl border border-sky-900/50 bg-sky-950/20 p-3">
-            <div className="text-2xl font-black text-sky-300">{contextCount}</div>
+          <div className="rounded-xl border border-sky-200 bg-sky-50 p-3">
+            <div className="text-2xl font-black text-sky-900">{contextCount}</div>
             <div className="text-[10px] uppercase tracking-wider text-fp-muted">Context needed</div>
           </div>
         </div>
 
         {audit.status === 'no_flags_found' ? (
-          <div className="flex items-start gap-2.5 rounded-xl border border-emerald-900/40 bg-emerald-950/20 p-3">
-            <CheckCircle2 className="w-5 h-5 text-emerald-300 shrink-0 mt-0.5" />
+          <div className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-3">
+            <CheckCircle2 className="w-5 h-5 text-emerald-800 shrink-0 mt-0.5" />
             <div>
-              <div className="text-sm font-semibold text-emerald-200">No structural flags surfaced in the extracted text</div>
+              <div className="text-sm font-semibold text-emerald-900">No structural flags surfaced in the extracted text</div>
               <p className="text-xs text-fp-muted mt-1">This is not a legal clearance or proof that the uploaded packet is complete.</p>
             </div>
           </div>
         ) : (
-          <div className="flex items-start gap-2.5 rounded-xl border border-amber-900/40 bg-amber-950/20 p-3">
+          <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3">
             <AlertCircle className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
             <div>
-              <div className="text-sm font-semibold text-amber-200">
+              <div className="text-sm font-semibold text-amber-900">
                 {reviewCount > 0 ? 'Resolve or verify the structural flags before relying on this copy' : 'Check the external material referenced by this agreement'}
               </div>
               <p className="text-xs text-fp-muted mt-1">These are document-quality signals, not legal conclusions.</p>
