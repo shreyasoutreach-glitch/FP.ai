@@ -39,12 +39,12 @@ export default {
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         glow: {
-          '0%': { boxShadow: '0 0 5px rgba(154,185,154,0.12)' },
-          '100%': { boxShadow: '0 0 18px rgba(154,185,154,0.24)' },
+          '0%': { boxShadow: '0 0 5px rgba(20,35,66,0.12)' },
+          '100%': { boxShadow: '0 0 18px rgba(20,35,66,0.24)' },
         }
       },
       backgroundImage: {
-        'grid-pattern': 'linear-gradient(rgba(154,185,154,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(154,185,154,0.035) 1px, transparent 1px)',
+        'grid-pattern': 'linear-gradient(rgba(20,35,66,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(20,35,66,0.035) 1px, transparent 1px)',
       },
       backgroundSize: { 'grid': '40px 40px' },
     },
