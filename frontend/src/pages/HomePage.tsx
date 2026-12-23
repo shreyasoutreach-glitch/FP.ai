@@ -62,7 +62,7 @@ export default function HomePage() {
             <span className="h-1.5 w-1.5 rounded-full bg-fp-accent" />
             Contract intelligence for consequential agreements
           </div>
-          <h1 className="max-w-2xl text-5xl font-semibold leading-[1.08] tracking-[-0.045em] text-fp-text sm:text-6xl">
+          <h1 className="max-w-2xl font-serif text-5xl font-medium leading-[1.08] tracking-[-0.045em] text-fp-text sm:text-6xl">
             The fine print deserves a <span className="text-fp-accent">proper review.</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-7 text-fp-muted sm:text-lg">
@@ -86,12 +86,12 @@ export default function HomePage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.12 }}
           className="relative [perspective:1400px]"
-          whileHover={{ rotateX: 2.5, rotateY: -2.5, y: -5, transition: { type: 'spring', stiffness: 180, damping: 18 } }}
+          whileHover={{ rotateX: 5, rotateY: -6, y: -8, scale: 1.015, transition: { type: 'spring', stiffness: 180, damping: 18 } }}
           style={{ transformPerspective: 1400, transformStyle: 'preserve-3d' }}
           aria-label="Interactive three-dimensional contract review preview"
         >
           <div className="absolute -inset-5 rounded-[2rem] bg-emerald-900/20 blur-2xl" />
-          <div className="relative overflow-hidden rounded-2xl border border-fp-border bg-[#142342] p-4 shadow-2xl sm:p-6">
+          <div className="fp-depth-card relative overflow-hidden rounded-2xl border border-[#26385D] bg-[#142342] p-4 sm:p-6">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-fp-accent">
@@ -108,7 +108,7 @@ export default function HomePage() {
             </div>
 
             <div className="grid gap-4 pt-5 sm:grid-cols-[1.1fr_0.9fr]">
-              <div className="rounded-xl border border-white/10 bg-[#f5f4ef] p-4 text-[#343a34] shadow-inner">
+              <div className="fp-paper-layer rounded-xl border border-white/10 bg-[#f5f4ef] p-4 text-[#343a34] shadow-inner">
                 <div className="mb-4 flex items-center justify-between border-b border-black/10 pb-2">
                   <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#73796f]">Section 8 · Termination</span>
                   <span className="text-[9px] text-[#8a9087]">Page 12</span>
@@ -132,7 +132,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-3">
+              <div className="fp-evidence-layer flex flex-col gap-3">
                 <div className="rounded-xl border border-white/15 bg-[#1B2D50] p-4">
                   <div className="mb-3 flex items-center gap-2 text-[#DCE5F5]">
                     <AlertTriangle className="h-4 w-4" />
