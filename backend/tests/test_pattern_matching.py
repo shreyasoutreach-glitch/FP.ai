@@ -57,3 +57,44 @@ def test_phrase_match_uses_word_boundaries(monkeypatch):
     assert result is None
     assert flags == []
     assert strength == 0.0
+
+
+
+def test_generic_ip_definition_is_not_misclassified_as_non_compete():
+    pattern, _, _ = FPMLEngine()._pattern_match(
+        '"Intellectual Property Rights" means rights existing anywhere in the world '
+        'associated with patents, trademarks, copyrights and technology.'
+    )
+    assert pattern is None or pattern.category != ClauseCategory.NON_COMPETE
+
+
+def test_generic_damages_wording_is_not_misclassified_as_liquidated_damages():
+    pattern, _, _ = FPMLEngine()._pattern_match(
+        'A party is not liable for failure to perform due to circumstances beyond its control.'
+    )
+    assert pattern is None or pattern.category != ClauseCategory.PENALTY
+
+
+def test_general_limitation_phrases_do_not_create_uncapped_liability():
+    pattern, _, _ = FPMLEngine()._pattern_match(
+        'Including without limitation, any and all claims, consequential and indirect damages.'
+    )
+    assert pattern is None or pattern.category != ClauseCategory.LIABILITY
+
+
+def test_explicit_liability_cap_is_detected():
+    pattern, flags, _ = FPMLEngine()._pattern_match(
+        'The aggregate liability of either party shall not exceed USD 100,000.'
+    )
+    assert pattern is not None
+    assert pattern.category == ClauseCategory.LIMITATION_OF_LIABILITY
+    assert flags
+
+
+def test_assignment_restriction_is_detected():
+    pattern, flags, _ = FPMLEngine()._pattern_match(
+        'Neither party shall assign this Agreement without prior written consent.'
+    )
+    assert pattern is not None
+    assert pattern.category == ClauseCategory.ASSIGNMENT
+    assert flags
