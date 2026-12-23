@@ -7,10 +7,10 @@ import { Link } from 'react-router-dom'
 import DemoContractsSelector from '@/components/DemoContractsSelector'
 
 const stats = [
-  { label: 'Clause patterns', value: '25+' },
-  { label: 'Legal frameworks', value: '14' },
-  { label: 'Risk categories', value: '18' },
-  { label: 'Typical scan', value: 'Seconds' },
+  { label: 'Evidence', value: 'Source-linked' },
+  { label: 'Packet review', value: '2–8 documents' },
+  { label: 'Integrity', value: 'Structural checks' },
+  { label: 'Reporting', value: 'PDF + JSON' },
 ]
 
 const features = [
@@ -51,7 +51,7 @@ export default function HomePage() {
   return (
     <div className="space-y-20 sm:space-y-24">
       <section className="relative grid items-center gap-12 py-8 sm:py-14 lg:grid-cols-[0.92fr_1.08fr]">
-        <div className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-emerald-900/20 blur-3xl" />
+        <div className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-[#142342]/10 blur-3xl" />
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -60,20 +60,20 @@ export default function HomePage() {
         >
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-fp-border bg-fp-surface px-3 py-1.5 text-xs text-fp-muted">
             <span className="h-1.5 w-1.5 rounded-full bg-fp-accent" />
-            Contract review, made clearer
+            Contract intelligence for consequential agreements
           </div>
           <h1 className="max-w-2xl text-5xl font-semibold leading-[1.08] tracking-[-0.045em] text-fp-text sm:text-6xl">
-            The important part is often in the <span className="text-fp-accent">fine print.</span>
+            The fine print deserves a <span className="text-fp-accent">proper review.</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-7 text-fp-muted sm:text-lg">
-            FP.ai helps you spot unusual, one-sided and potentially risky terms before you sign. Upload an agreement, see the clauses that deserve a closer look, and understand why they matter.
+            Trace unusual terms to their source, compare related agreements, and surface drafting gaps before a decision is made. FP.Ai turns a first-pass contract review into an evidence-led workflow.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link to="/analysis" className="btn-primary inline-flex items-center gap-2">
               Review a contract <ArrowRight className="h-4 w-4" />
             </Link>
             <Link to="/knowledge" className="btn-ghost inline-flex items-center gap-2">
-              Explore the knowledge base
+              Explore the reference library
             </Link>
           </div>
           <p className="mt-5 text-xs text-fp-muted">
@@ -85,11 +85,13 @@ export default function HomePage() {
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.12 }}
-          className="relative"
-          aria-label="Illustration showing how FP.ai highlights a risky contract clause and explains it"
+          className="relative [perspective:1400px]"
+          whileHover={{ rotateX: 2.5, rotateY: -2.5, y: -5, transition: { type: 'spring', stiffness: 180, damping: 18 } }}
+          style={{ transformPerspective: 1400, transformStyle: 'preserve-3d' }}
+          aria-label="Interactive three-dimensional contract review preview"
         >
           <div className="absolute -inset-5 rounded-[2rem] bg-emerald-900/20 blur-2xl" />
-          <div className="relative overflow-hidden rounded-2xl border border-fp-border bg-[#101713] p-4 shadow-2xl sm:p-6">
+          <div className="relative overflow-hidden rounded-2xl border border-fp-border bg-[#142342] p-4 shadow-2xl sm:p-6">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-fp-accent">
@@ -100,7 +102,7 @@ export default function HomePage() {
                   <p className="text-[11px] text-white/45">Illustrative contract excerpt</p>
                 </div>
               </div>
-              <span className="rounded-full border border-emerald-800/70 bg-emerald-950/40 px-2.5 py-1 text-[10px] font-medium text-emerald-300">
+              <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[10px] font-medium text-[#E9EEF8]">
                 Review preview
               </span>
             </div>
@@ -114,11 +116,11 @@ export default function HomePage() {
                 <p className="text-[11px] leading-5 text-[#73796f]">
                   8.1 Either party may terminate this Agreement by giving thirty (30) days’ written notice.
                 </p>
-                <div className="my-3 rounded-md border-l-[3px] border-[#a8bd9e] bg-[#e5ecdf] px-3 py-2.5">
+                <div className="my-3 rounded-md border-l-[3px] border-[#142342] bg-[#E8E3D8] px-3 py-2.5">
                   <p className="text-[11px] leading-5 text-[#344332]">
-                    8.2 The Company may, <span className="rounded-sm bg-[#c5d9b8] px-1 font-semibold text-[#263c2a]">at its sole discretion</span>, suspend the Services immediately without prior notice.
+                    8.2 The Company may, <span className="rounded-sm bg-[#D4D9E3] px-1 font-semibold text-[#142342]">at its sole discretion</span>, suspend the Services immediately without prior notice.
                   </p>
-                  <div className="mt-2 flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-wide text-[#58734f]">
+                  <div className="mt-2 flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-wide text-[#142342]">
                     <ScanSearch className="h-3 w-3" /> Flagged for review
                   </div>
                 </div>
@@ -131,8 +133,8 @@ export default function HomePage() {
               </div>
 
               <div className="flex flex-col gap-3">
-                <div className="rounded-xl border border-emerald-900/70 bg-[#17251b] p-4">
-                  <div className="mb-3 flex items-center gap-2 text-emerald-300">
+                <div className="rounded-xl border border-white/15 bg-[#1B2D50] p-4">
+                  <div className="mb-3 flex items-center gap-2 text-[#DCE5F5]">
                     <AlertTriangle className="h-4 w-4" />
                     <span className="text-[10px] font-semibold uppercase tracking-[0.12em]">Potential concern</span>
                   </div>
@@ -160,7 +162,7 @@ export default function HomePage() {
             </div>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3 text-[10px] text-white/40">
               <span>Document → highlighted clause → plain-English context</span>
-              <span className="inline-flex items-center gap-1.5 text-emerald-300/80"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Example view</span>
+              <span className="inline-flex items-center gap-1.5 text-[#DCE5F5]/80"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Example view</span>
             </div>
           </div>
         </motion.div>
