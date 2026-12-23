@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { MotionConfig } from 'framer-motion'
 import { Routes, Route } from 'react-router-dom'
 import { LockKeyhole, Loader2 } from 'lucide-react'
 import Layout from '@/components/Layout'
@@ -34,17 +35,17 @@ function AccessGate({ children }: { children: ReactNode }) {
     }
   }
 
-  if (status === 'checking') return <div className="min-h-screen grid place-items-center bg-[#080d18] text-slate-300"><Loader2 className="animate-spin" /></div>
+  if (status === 'checking') return <div className="min-h-screen grid place-items-center bg-[#142342] text-slate-300"><Loader2 className="animate-spin" /></div>
   if (status === 'locked') return (
-    <main className="min-h-screen grid place-items-center bg-[#080d18] px-5 text-slate-100">
+    <main className="min-h-screen grid place-items-center bg-[#142342] px-5 text-slate-100">
       <form onSubmit={submit} className="w-full max-w-sm rounded-2xl border border-slate-700 bg-[#101a2c] p-8 shadow-2xl">
-        <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-400/10 text-cyan-300"><LockKeyhole /></div>
-        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-300">FP.ai private workspace</p>
+        <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-white"><LockKeyhole /></div>
+        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-white">FP.ai private workspace</p>
         <h1 className="mt-3 text-2xl font-semibold">Welcome back</h1>
         <p className="mt-2 text-sm text-slate-400">Enter the workspace access password to continue.</p>
-        <input autoFocus type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} className="mt-6 w-full rounded-lg border border-slate-600 bg-slate-900 px-4 py-3 text-sm outline-none focus:border-cyan-400" placeholder="Access password" />
+        <input autoFocus type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} className="mt-6 w-full rounded-lg border border-slate-600 bg-slate-900 px-4 py-3 text-sm outline-none focus:border-white" placeholder="Access password" />
         {error && <p role="alert" className="mt-3 text-sm text-rose-300">{error}</p>}
-        <button disabled={busy || !password} className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-cyan-400 px-4 py-3 text-sm font-semibold text-slate-950 disabled:opacity-50">{busy && <Loader2 className="h-4 w-4 animate-spin" />}Unlock FP.ai</button>
+        <button disabled={busy || !password} className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-[#F8F5EC] px-4 py-3 text-sm font-semibold text-[#142342] disabled:opacity-50">{busy && <Loader2 className="h-4 w-4 animate-spin" />}Unlock FP.ai</button>
       </form>
     </main>
   )
@@ -53,6 +54,7 @@ function AccessGate({ children }: { children: ReactNode }) {
 
 export default function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <AccessGate>
       <Routes>
         <Route element={<Layout />}>
@@ -64,5 +66,6 @@ export default function App() {
         </Route>
       </Routes>
     </AccessGate>
+    </MotionConfig>
   )
 }

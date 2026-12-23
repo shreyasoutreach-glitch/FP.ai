@@ -5,6 +5,7 @@ import logging
 from typing import Optional, List, Dict, Any
 
 from fastapi import APIRouter, HTTPException, Depends, Request
+from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
@@ -70,7 +71,7 @@ async def _execute_analysis_pipeline(
     clauses_text = segment_into_clauses(text)
 
     # ML clause analysis
-    clause_analyses = ml_engine.analyze_clauses(clauses_text, doc.id)
+    clause_analyses = await run_in_threadpool(ml_engine.analyze_clauses, clauses_text, doc.id)
 
     # Gemini analysis (or rule-based fallback)
     gemini_result = {}
@@ -326,7 +327,7 @@ async def run_analysis(
         else:
             raise HTTPException(404, "Stored document payload is unavailable. Please upload the contract again.")
 
-        text, page_count = extract_text_from_bytes(content, doc.original_name)
+        text, page_count = await run_in_threadpool(extract_text_from_bytes, content, doc.original_name)
 
         ml_engine = getattr(request.app.state, "ml_engine", None)
         if not ml_engine:

@@ -77,7 +77,7 @@ function statusPresentation(status: Status) {
     case 'potential_conflict':
       return { label: 'Potential conflict', className: 'text-rose-300 bg-rose-950/40 border-rose-800/60', Icon: AlertTriangle }
     case 'needs_review':
-      return { label: 'Needs closer review', className: 'text-amber-300 bg-amber-950/40 border-amber-800/60', Icon: CircleHelp }
+      return { label: 'Needs closer review', className: 'text-amber-900 bg-amber-50 border-amber-200', Icon: CircleHelp }
     case 'evidence_found':
       return { label: 'Relevant wording found', className: 'text-cyan-300 bg-cyan-950/40 border-cyan-800/60', Icon: FileSearch }
     default:
@@ -242,7 +242,7 @@ export default function DealRulebook({ analysisId, contractType }: { analysisId:
         <section className="space-y-4">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <div className="card p-3"><div className="text-2xl font-black text-rose-300">{result.counts.potential_conflict || 0}</div><div className="text-[10px] text-fp-muted uppercase tracking-wider">Potential conflicts</div></div>
-            <div className="card p-3"><div className="text-2xl font-black text-amber-300">{result.counts.needs_review || 0}</div><div className="text-[10px] text-fp-muted uppercase tracking-wider">Need review</div></div>
+            <div className="card p-3"><div className="text-2xl font-black text-amber-900">{result.counts.needs_review || 0}</div><div className="text-[10px] text-fp-muted uppercase tracking-wider">Need review</div></div>
             <div className="card p-3"><div className="text-2xl font-black text-cyan-300">{result.counts.evidence_found || 0}</div><div className="text-[10px] text-fp-muted uppercase tracking-wider">Evidence found</div></div>
             <div className="card p-3"><div className="text-2xl font-black text-slate-300">{result.counts.not_detected || 0}</div><div className="text-[10px] text-fp-muted uppercase tracking-wider">No match detected</div></div>
           </div>

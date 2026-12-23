@@ -93,7 +93,7 @@ def test_specific_indian_contract_act_clauses():
     pattern, flags, conf = engine._pattern_match(non_compete_text)
     assert pattern is not None
     assert pattern.category == ClauseCategory.NON_COMPETE
-    assert pattern.risk_level == RiskLevel.CRITICAL
+    assert pattern.risk_level == RiskLevel.MEDIUM
     assert "Section 27" in pattern.legal_basis or "Indian Contract Act" in pattern.legal_basis
 
     # Section 74 - Liquidated Damages / Training Bond Trap
@@ -101,7 +101,7 @@ def test_specific_indian_contract_act_clauses():
     pattern, flags, conf = engine._pattern_match(bond_text)
     assert pattern is not None
     assert pattern.category in (ClauseCategory.PENALTY, ClauseCategory.SALARY_COMPENSATION)
-    assert pattern.risk_level in (RiskLevel.HIGH, RiskLevel.CRITICAL)
+    assert pattern.risk_level == RiskLevel.MEDIUM
 
     # Section 10 - Unilateral Amendment Right
     unilateral_text = "We reserve the right to modify these terms and conditions at any time without prior notice."

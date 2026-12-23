@@ -94,27 +94,55 @@ def compare_contract_packet(documents: list[dict[str, Any]]) -> dict[str, Any]:
 
     variations: list[dict[str, Any]] = []
     for key, group in grouped.items():
-        by_document: dict[str, dict[str, Any]] = {}
+        # Preserve every distinct value per source document. Keeping only the
+        # first match hid contradictions inside a single agreement.
+        by_document: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        seen_per_document: dict[str, set[str]] = defaultdict(set)
         for fact in group:
-            # Keep the first explicit occurrence per document and fact type.
-            by_document.setdefault(fact["document_id"], fact)
-        distinct_values = {fact["normalized_value"] for fact in by_document.values()}
-        if len(by_document) < 2 or len(distinct_values) < 2:
+            document_id = fact["document_id"]
+            normalized = fact["normalized_value"]
+            if normalized in seen_per_document[document_id]:
+                continue
+            seen_per_document[document_id].add(normalized)
+            by_document[document_id].append(fact)
+
+        distinct_values = {
+            fact["normalized_value"]
+            for document_facts in by_document.values()
+            for fact in document_facts
+        }
+        documents_with_multiple_values = [
+            document_id for document_id, document_facts in by_document.items()
+            if len(document_facts) > 1
+        ]
+        if len(distinct_values) < 2:
             continue
+        if len(by_document) < 2 and not documents_with_multiple_values:
+            continue
+
         label = group[0]["label"]
+        intra_document_variation = bool(documents_with_multiple_values)
+        explanation = (
+            f"More than one explicit {label.lower()} value appears within the same uploaded document(s). "
+            "This may reflect different parties, scopes or exceptions, or an internal drafting inconsistency."
+            if intra_document_variation else
+            f"The uploaded packet contains different explicit {label.lower()} values. "
+            "This may be intentional because the documents have different scopes, or it may need reconciliation."
+        )
         variations.append({
             "id": key,
             "fact_type": key,
             "label": label,
-            "status": "different_terms_found",
-            "explanation": (
-                f"The uploaded packet contains different explicit {label.lower()} values. "
-                "This may be intentional because the documents have different scopes, or it may need reconciliation."
-            ),
-            "documents": list(by_document.values()),
+            "status": "intra_document_variation" if intra_document_variation else "different_terms_found",
+            "same_document_variation": intra_document_variation,
+            "documents_with_multiple_values": documents_with_multiple_values,
+            "explanation": explanation,
+            "documents": [
+                fact for document_facts in by_document.values() for fact in document_facts
+            ],
             "next_step": (
-                "Confirm which document governs this subject, whether one document amends or supersedes another, "
-                "and whether the difference is intentional. Do not assume either value overrides the other."
+                "Check the quoted provisions together, identify the parties and scopes each one applies to, "
+                "and confirm the intended hierarchy or exception. Do not assume one value overrides another."
             ),
         })
 

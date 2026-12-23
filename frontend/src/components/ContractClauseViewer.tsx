@@ -17,10 +17,10 @@ interface Props {
 }
 
 const riskBorderColors: Record<string, string> = {
-  critical: 'border-red-500 bg-red-950/20 shadow-[0_0_15px_rgba(220,38,38,0.3)]',
-  high: 'border-orange-500 bg-orange-950/20 shadow-[0_0_15px_rgba(234,88,12,0.3)]',
-  medium: 'border-yellow-500 bg-yellow-950/15 shadow-[0_0_15px_rgba(202,138,4,0.3)]',
-  low: 'border-green-500 bg-green-950/10',
+  critical: 'border-red-500 bg-red-50 shadow-[0_8px_20px_rgba(180,35,24,0.08)]',
+  high: 'border-orange-500 bg-orange-50 shadow-[0_8px_20px_rgba(181,71,8,0.07)]',
+  medium: 'border-amber-500 bg-amber-50 shadow-[0_8px_20px_rgba(148,98,0,0.06)]',
+  low: 'border-emerald-500 bg-emerald-50/70',
 }
 
 export default function ContractClauseViewer({
@@ -129,7 +129,7 @@ export default function ContractClauseViewer({
                     : 'text-fp-muted/80 hover:text-fp-text hover:bg-fp-surface/30',
                   clauseData && riskBorderColors[clauseData.risk_level],
                   isCurrentlySelected &&
-                    'ring-2 ring-fp-accent bg-fp-accent/15 scale-[1.01] shadow-[0_0_18px_rgba(154,185,154,0.18)]'
+                    'ring-2 ring-fp-accent bg-fp-accent/15 scale-[1.01] shadow-[0_0_18px_rgba(20,35,66,0.12)]'
                 )}
               >
                 {clauseData && (

@@ -1,9 +1,8 @@
 <div align="center">
 
 # 🛡️ FP.ai — Fine Print Engine
-### *The Equalizer for the Unread Contract.*
+### *Evidence-led contract review, from clause to packet.*
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-0ea5e9.svg?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115-059669.svg?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![React 18](https://img.shields.io/badge/React-18.3-61dafb.svg?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
@@ -13,7 +12,7 @@
 [![Repo](https://img.shields.io/badge/GitHub-shreyasoutreach--glitch%2FFP.ai-blue?style=flat-square&logo=github)](https://github.com/shreyasoutreach-glitch/FP.ai)
 
 <p align="center">
-  <b>Hybrid contract-screening system combining document processing, legal-pattern matching, statistical NLP and optional LLM-assisted explanations.</b>
+  <b>An evidence-first contract screening workspace for clause review, structural integrity checks and explicit term comparison across related agreements.</b>
 </p>
 
 [Mission & Philosophy](#-the-manifesto--why-fpai-exists) •
@@ -21,7 +20,7 @@
 [Architecture](#-system-architecture) •
 [Quick Start](#-quick-start) •
 [Evaluation & Testing](#-reproducible-evaluation) •
-[License](#-license)
+[Responsible Use](#-responsible-disclosure--legal-disclaimer)
 
 ---
 
@@ -340,6 +339,12 @@ python -m evaluation.evaluate_classifier --input /path/to/labelled_clauses.jsonl
 Each JSONL record must contain `document_id`, `clause_text` and a human-reviewed boolean `is_risky` label. Keep clauses from the same contract under the same document ID. The runner reports precision, recall, F1 and a confusion matrix for the supplied sample.
 
 The evaluator does not generate ground-truth labels or claim legal accuracy. Results are only as representative as the labelled dataset supplied by the evaluator.
+
+---
+
+## License
+
+No license file is currently present in this repository. Public visibility does not itself grant permission to use, modify or redistribute the code. The previous MIT badge was removed because it was not supported by a LICENSE file. Add and review a formal license before advertising the project as open source.
 
 ---
 

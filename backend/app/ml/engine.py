@@ -14,6 +14,7 @@ import json
 import math
 import logging
 import asyncio
+from functools import lru_cache
 from typing import List, Dict, Any, Optional, Tuple
 from dataclasses import dataclass, asdict, field
 
@@ -28,6 +29,12 @@ from app.core.knowledge_base import (
 )
 
 logger = logging.getLogger("fpai.ml")
+
+
+@lru_cache(maxsize=4096)
+def _compile_phrase_pattern(phrase: str) -> re.Pattern[str]:
+    normalized = re.sub(r"\s+", " ", phrase).strip().casefold()
+    return re.compile(r"(?<!\w)" + re.escape(normalized) + r"(?!\w)")
 
 
 @dataclass
@@ -91,7 +98,7 @@ class DocumentAnalysis:
 
 class FPMLEngine:
     """
-    Fine Print ML Engine.
+    FP.Ai Review Engine.
     Employs unsupervised machine learning, anomaly detection, statistical NLP,
     and a deep statutory knowledge base to expose hidden fine-print traps.
     """
@@ -154,20 +161,15 @@ class FPMLEngine:
 
     def _compute_hybrid_fallback_vectors(self, texts: List[str]) -> np.ndarray:
         """
-        High-dimensional hybrid TF-IDF + Character n-gram vectorizer.
-        Extracts both semantic word stems and syntactic subword structures
-        to create consistent, normalized embeddings across the corpus.
+        Document-local hybrid TF-IDF + character n-gram features.
+        Useful for within-document grouping only; each document fits its own
+        vocabulary, so vectors are not comparable across contracts.
         """
         from sklearn.feature_extraction.text import TfidfVectorizer
 
-        # Seed the vocabulary with key legal phrases from knowledge base to ensure
-        # critical fine print terms are heavily represented in the vector space
-        seed_vocab = set()
-        for p in CLAUSE_KNOWLEDGE_BASE:
-            seed_vocab.update(p.name.lower().split())
-            for phrase in p.red_flag_phrases:
-                seed_vocab.update(phrase.lower().split())
-
+        # These features are fitted within one document and are used only for
+        # within-document clustering/outlier exploration. They are not a shared,
+        # trained cross-document representation.
         # Clean texts
         cleaned_texts = [re.sub(r"\s+", " ", t).strip() for t in texts]
 
@@ -268,41 +270,44 @@ class FPMLEngine:
 
     def _pattern_match(self, text: str) -> Tuple[Optional[ClausePattern], List[str], float]:
         """
-        Match text against the rich statutory and historical knowledge base.
-        Returns (best_pattern, matched_red_flags, heuristic_match_strength).
+        Match exact phrase signals against the curated knowledge base.
+
+        Only phrases belonging to the winning pattern are returned as evidence.
+        Matching uses word boundaries so a short token cannot trigger inside a
+        different word. This remains a screening rule, not a legal conclusion.
         """
-        text_lower = text.lower()
-        best_pattern = None
+        normalized_text = re.sub(r"\s+", " ", text).strip().casefold()
+        best_pattern: Optional[ClausePattern] = None
         best_score = 0.0
-        all_matched_flags = []
+        best_flags: list[str] = []
 
         for pattern in CLAUSE_KNOWLEDGE_BASE:
-            matched_in_pattern = []
+            matched_in_pattern: list[str] = []
             for phrase in pattern.red_flag_phrases:
-                phrase_lower = phrase.lower()
-                # Direct match or word boundary match
-                if phrase_lower in text_lower:
+                if not phrase.strip():
+                    continue
+                if _compile_phrase_pattern(phrase).search(normalized_text):
                     matched_in_pattern.append(phrase)
 
-            if matched_in_pattern:
-                all_matched_flags.extend(matched_in_pattern)
-                # Compute score based on matches and risk priority
-                risk_multiplier = {
-                    RiskLevel.CRITICAL: 1.5,
-                    RiskLevel.HIGH: 1.2,
-                    RiskLevel.MEDIUM: 1.0,
-                    RiskLevel.LOW: 0.8,
-                    RiskLevel.INFO: 0.5,
-                }.get(pattern.risk_level, 1.0)
+            if not matched_in_pattern:
+                continue
 
-                coverage = len(matched_in_pattern) / max(len(pattern.red_flag_phrases), 1)
-                score = (len(matched_in_pattern) * 2.0 + coverage) * risk_multiplier
+            risk_multiplier = {
+                RiskLevel.CRITICAL: 1.5,
+                RiskLevel.HIGH: 1.2,
+                RiskLevel.MEDIUM: 1.0,
+                RiskLevel.LOW: 0.8,
+                RiskLevel.INFO: 0.5,
+            }.get(pattern.risk_level, 1.0)
+            coverage = len(matched_in_pattern) / max(len(pattern.red_flag_phrases), 1)
+            score = (len(matched_in_pattern) * 2.0 + coverage) * risk_multiplier
 
-                if score > best_score:
-                    best_score = score
-                    best_pattern = pattern
+            if score > best_score:
+                best_score = score
+                best_pattern = pattern
+                best_flags = matched_in_pattern
 
-        unique_flags = list(dict.fromkeys(all_matched_flags))
+        unique_flags = list(dict.fromkeys(best_flags))
         match_strength = min(1.0, round(best_score / 3.0, 2)) if best_pattern else 0.0
         return best_pattern, unique_flags, match_strength
 
@@ -310,42 +315,55 @@ class FPMLEngine:
         self, text: str, is_anomaly: bool, readability: float, fk_grade: float
     ) -> Tuple[RiskLevel, ClauseCategory]:
         """
-        Sophisticated fallback heuristic classifier for clauses not directly matched in knowledge base.
-        """
-        text_lower = text.lower()
+        Conservative fallback classification.
 
-        # Specific high-risk triggers
-        if any(w in text_lower for w in ["indemnif", "hold harmless", "defend and hold"]):
-            return RiskLevel.CRITICAL, ClauseCategory.INDEMNITY
-        if any(w in text_lower for w in ["unlimited liability", "consequential damages", "indirect damages"]):
+        Generic legal concepts are not inherently risky. Anomaly and readability
+        are retained as separate review signals and must never elevate legal-risk
+        severity without clause-specific evidence.
+        """
+        text_lower = text.casefold()
+
+        # Strongly worded, explicit exposure signals.
+        if any(w in text_lower for w in ["unlimited liability", "uncapped liability", "without limit of liability"]):
             return RiskLevel.CRITICAL, ClauseCategory.LIABILITY
+        if any(w in text_lower for w in ["indemnify and hold harmless", "defend, indemnify", "unlimited indemnity"]):
+            return RiskLevel.HIGH, ClauseCategory.INDEMNITY
+
+        # These are important topics, but their legal and commercial effect depends
+        # on scope, mutuality, exceptions, governing law and surrounding clauses.
+        if any(w in text_lower for w in ["indemnif", "hold harmless", "defend and hold"]):
+            return RiskLevel.MEDIUM, ClauseCategory.INDEMNITY
+        if any(w in text_lower for w in ["consequential damages", "indirect damages"]):
+            return RiskLevel.MEDIUM, ClauseCategory.LIABILITY
         if any(w in text_lower for w in ["non-compete", "restraint of trade", "not compete", "not solicit"]):
-            return RiskLevel.CRITICAL, ClauseCategory.NON_COMPETE
+            return RiskLevel.HIGH, ClauseCategory.NON_COMPETE
         if any(w in text_lower for w in ["arbitrat", "class action", "jury trial", "dispute resolution"]):
-            return RiskLevel.HIGH, ClauseCategory.ARBITRATION
+            return RiskLevel.MEDIUM, ClauseCategory.ARBITRATION
         if any(w in text_lower for w in ["liquidated damages", "penalty", "forfeit", "bond"]):
-            return RiskLevel.HIGH, ClauseCategory.PENALTY
+            return RiskLevel.MEDIUM, ClauseCategory.PENALTY
         if any(w in text_lower for w in ["terminate", "cancellation", "end of term", "notice period"]):
-            return RiskLevel.HIGH, ClauseCategory.TERMINATION
+            if any(w in text_lower for w in ["sole discretion", "without cause", "immediately", "without notice"]):
+                return RiskLevel.HIGH, ClauseCategory.TERMINATION
+            return RiskLevel.MEDIUM, ClauseCategory.TERMINATION
         if any(w in text_lower for w in ["intellectual property", "inventions", "work product", "works made for hire"]):
-            return RiskLevel.HIGH, ClauseCategory.IP_OWNERSHIP
+            return RiskLevel.MEDIUM, ClauseCategory.IP_OWNERSHIP
         if any(w in text_lower for w in ["privacy", "personal data", "dpdp", "gdpr", "data fiduciary"]):
-            return RiskLevel.HIGH, ClauseCategory.DATA_PRIVACY
+            return RiskLevel.MEDIUM, ClauseCategory.DATA_PRIVACY
         if any(w in text_lower for w in ["salary", "remuneration", "bonus", "equity", "incentive"]):
-            return RiskLevel.MEDIUM, ClauseCategory.SALARY_COMPENSATION
+            return RiskLevel.LOW, ClauseCategory.SALARY_COMPENSATION
         if any(w in text_lower for w in ["auto-renew", "automatic renewal", "successive terms"]):
             return RiskLevel.MEDIUM, ClauseCategory.AUTO_RENEWAL
         if any(w in text_lower for w in ["modify", "amend at any time", "change these terms"]):
-            return RiskLevel.HIGH, ClauseCategory.UNILATERAL_MODIFICATION
+            if any(w in text_lower for w in ["sole discretion", "without notice", "unilateral"]):
+                return RiskLevel.HIGH, ClauseCategory.UNILATERAL_MODIFICATION
+            return RiskLevel.MEDIUM, ClauseCategory.UNILATERAL_MODIFICATION
         if any(w in text_lower for w in ["confidential", "proprietary information", "non-disclosure"]):
-            return RiskLevel.MEDIUM, ClauseCategory.CONFIDENTIALITY
+            return RiskLevel.LOW, ClauseCategory.CONFIDENTIALITY
         if any(w in text_lower for w in ["governing law", "jurisdiction", "exclusive venue"]):
             return RiskLevel.LOW, ClauseCategory.GOVERNING_LAW
 
-        # Anomaly + high obscurity
-        if is_anomaly and (readability < 35 or fk_grade > 16.0):
-            return RiskLevel.HIGH, ClauseCategory.INDETERMINATE
-
+        # Unusual or difficult-to-read wording is surfaced through the dedicated
+        # anomaly/readability fields, not converted into a legal-risk category.
         return RiskLevel.LOW, ClauseCategory.INDETERMINATE
 
     def _generate_plain_english_heuristic(self, text: str, risk_level: RiskLevel, category: ClauseCategory) -> str:
@@ -380,7 +398,7 @@ class FPMLEngine:
         fk_grade: float,
         flag_count: int,
     ) -> Dict[str, float]:
-        """Return the transparent heuristic components behind the 0–100 triage score."""
+        """Score rule-supported severity; keep anomaly and readability separate."""
         base_scores = {
             RiskLevel.CRITICAL: 85.0,
             RiskLevel.HIGH: 65.0,
@@ -389,19 +407,17 @@ class FPMLEngine:
             RiskLevel.INFO: 5.0,
         }
         base_score = base_scores.get(risk_level, 30.0)
-        # Isolation Forest scores are relative to clauses in this document, not legal-risk probabilities.
-        anomaly_boost = min(15.0, abs(anomaly_score) * 20.0) if anomaly_score < 0 else 0.0
+
+        # Statistical unusualness and linguistic complexity are not legal harm.
+        # They remain available as independent signals on each clause record.
+        anomaly_boost = 0.0
         readability_penalty = 0.0
-        if readability < 40.0:
-            readability_penalty += ((40.0 - readability) / 40.0) * 6.0
-        if fk_grade > 15.0:
-            readability_penalty += min(6.0, (fk_grade - 15.0) * 1.2)
         red_flag_boost = min(12.0, max(0, flag_count) * 2.5)
-        total = min(100.0, max(0.0, base_score + anomaly_boost + readability_penalty + red_flag_boost))
+        total = min(100.0, max(0.0, base_score + red_flag_boost))
         return {
             "base_score": round(base_score, 2),
-            "anomaly_boost": round(anomaly_boost, 2),
-            "readability_penalty": round(readability_penalty, 2),
+            "anomaly_boost": anomaly_boost,
+            "readability_penalty": readability_penalty,
             "red_flag_boost": round(red_flag_boost, 2),
             "total": round(total, 2),
         }

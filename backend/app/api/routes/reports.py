@@ -5,6 +5,7 @@ import logging
 from datetime import datetime
 
 from fastapi import APIRouter, HTTPException, Depends
+from starlette.concurrency import run_in_threadpool
 from fastapi.responses import StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
@@ -51,7 +52,7 @@ async def export_pdf(analysis_id: str, db: AsyncSession = Depends(get_db), _sess
     }
 
     try:
-        pdf_bytes = generate_pdf_report(analysis_dict, document_name=doc_name)
+        pdf_bytes = await run_in_threadpool(generate_pdf_report, analysis_dict, document_name=doc_name)
         buffer = io.BytesIO(pdf_bytes)
         filename = f"fpai-report-{analysis_id[:8]}.pdf"
         return StreamingResponse(

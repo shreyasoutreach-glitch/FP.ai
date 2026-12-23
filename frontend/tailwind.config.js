@@ -5,18 +5,18 @@ export default {
     extend: {
       colors: {
         fp: {
-          bg: '#090d0b',
-          surface: '#101713',
-          card: '#141c17',
-          border: '#29372d',
-          accent: '#9ab99a',
-          'accent-glow': '#b2cbb0',
-          critical: '#dc7770',
-          high: '#d58b65',
-          medium: '#c7aa70',
-          low: '#8eae8c',
-          text: '#f0f2ed',
-          muted: '#9ba79b',
+          bg: '#F8F5EC',
+          surface: '#FFFDF8',
+          card: '#FFFFFF',
+          border: '#E7E0D3',
+          accent: '#142342',
+          'accent-glow': '#263B63',
+          critical: '#B42318',
+          high: '#B54708',
+          medium: '#946200',
+          low: '#24734B',
+          text: '#111827',
+          muted: '#626B78',
         }
       },
       fontFamily: {
@@ -39,12 +39,12 @@ export default {
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         glow: {
-          '0%': { boxShadow: '0 0 5px rgba(154,185,154,0.12)' },
-          '100%': { boxShadow: '0 0 18px rgba(154,185,154,0.24)' },
+          '0%': { boxShadow: '0 0 5px rgba(20,35,66,0.12)' },
+          '100%': { boxShadow: '0 0 18px rgba(20,35,66,0.24)' },
         }
       },
       backgroundImage: {
-        'grid-pattern': 'linear-gradient(rgba(154,185,154,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(154,185,154,0.035) 1px, transparent 1px)',
+        'grid-pattern': 'linear-gradient(rgba(20,35,66,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(20,35,66,0.035) 1px, transparent 1px)',
       },
       backgroundSize: { 'grid': '40px 40px' },
     },
