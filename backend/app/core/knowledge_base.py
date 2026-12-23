@@ -72,17 +72,17 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     # Disney+ Arbitration Piccolo Case (2024)
     ClausePattern(
         category=ClauseCategory.ARBITRATION,
-        risk_level=RiskLevel.CRITICAL,
-        name="Cross-Service Forced Arbitration (Disney+ Piccolo Doctrine)",
+        risk_level=RiskLevel.MEDIUM,
+        name="Cross-service arbitration",
         description=(
-            "A predatory arbitration clause that purports to bind users and their estates "
-            "across all unrelated corporate subsidiaries, theme parks, and physical establishments "
-            "forever, stemming from a completely separate trial subscription or online sign-up."
+            "The wording may try to extend dispute-resolution terms beyond the service, "
+            "transaction or parties that originally accepted them. Scope, assent, related-party "
+            "coverage, claim type and governing law all require context."
         ),
         legal_basis=(
-            "Piccolo v. Great Irish Pubs Florida, Inc. & Walt Disney Parks (2024); "
-            "Federal Arbitration Act 9 U.S.C. § 2 (unconscionability defense); "
-            "Indian Consumer Protection Act 2019 §2(46); Indian Contract Act §23"
+            "Example: the 2024 Disney arbitration dispute. Disney waived arbitration and agreed "
+            "to proceed in court; the court did not decide that the subscription terms were invalid. "
+            "Review the applicable arbitration law and contract formation facts."
         ),
         red_flag_phrases=[
             "disney terms of use",
@@ -98,32 +98,30 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
             "solely through individual arbitration",
         ],
         plain_english=(
-            "Signing up for a streaming trial or app account is weaponized to strip your right "
-            "to sue in court if you or your loved ones suffer wrongful death or injury at one of "
-            "their physical venues or unrelated businesses years later."
+            "This wording may try to make a dispute process apply to a different service, company "
+            "or type of claim. Check whether the parties and claims are actually covered."
         ),
         mitigation=(
-            "Insert explicit carve-outs: 'Arbitration shall strictly apply only to contractual "
-            "disputes under this specific digital service and shall never apply to personal injury, "
-            "wrongful death, or tort claims occurring at physical premises or unrelated subsidiaries.'"
+            "Check the scope of consent, affiliate coverage, covered claims and any statutory "
+            "or negotiated carve-outs with counsel under the governing law."
         ),
         historical_precedent=(
-            "Disney attempted to block a widower's wrongful death lawsuit in 2024 after his wife died "
-            "from an allergic reaction at a Disney Springs restaurant, arguing a 2019 1-month Disney+ trial "
-            "mandated arbitration for all future disputes against any Disney affiliate."
+            "In August 2024 Disney agreed to let the Florida wrongful-death lawsuit proceed in court "
+            "after an arbitration argument based on Disney+ trial terms. Disney waived arbitration; "
+            "there was no court ruling that the subscription clause was invalid."
         ),
     ),
 
     # Infosys / Indian IT 6-Month Non-Compete Controversy
     ClausePattern(
         category=ClauseCategory.NON_COMPETE,
-        risk_level=RiskLevel.CRITICAL,
-        name="Post-Termination Non-Compete & Restraint of Trade (Section 27 ICA)",
+        risk_level=RiskLevel.MEDIUM,
+        name="Post-employment non-compete",
         description=(
-            "Prohibits departing software engineers or IT staff from accepting employment with "
-            "competitors (e.g. TCS, Infosys, Wipro, Cognizant, HCL, Accenture) or working "
-            "for any customer/client the employee serviced within 6–12 months post-exit. "
-            "Post-termination non-competes are completely VOID under Section 27 of the Indian Contract Act."
+            "A post-termination restriction may limit a person's ability to work for competitors "
+            "or serve customers. In India, post-contract restraints are treated differently from "
+            "restrictions during employment under Section 27, but the exact parties, wording, "
+            "exception and governing law matter."
         ),
         legal_basis=(
             "Section 27, Indian Contract Act 1872; "
@@ -153,19 +151,16 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
             "shall not work for any competitor",
         ],
         plain_english=(
-            "They claim you cannot join other tech companies or work with similar clients for 6 months "
-            "after leaving. In India, any post-employment restriction on your right to practice your profession "
-            "is legally void and unenforceable under Section 27 of the Contract Act."
+            "This clause may restrict where someone can work or which customers they can serve "
+            "after leaving. Its effect depends on the governing law and the exact restriction."
         ),
         mitigation=(
-            "Remind HR that post-termination non-compete covenants are void ab initio under Section 27 "
-            "of the Indian Contract Act 1872 as confirmed by the Supreme Court. Request full deletion "
-            "or replacement with narrow non-solicitation of active proprietary trade secrets."
+            "Check whether the restriction applies during or after employment, its duration, "
+            "territory, covered work, customer scope and any statutory exception. Obtain local legal review."
         ),
         historical_precedent=(
-            "Infosys and top Indian IT firms faced intense scrutiny in 2022 after inserting clauses "
-            "barring staff from joining TCS, Wipro, Cognizant, HCL, or Accenture to service the same clients "
-            "for 6 months post-exit, triggering Ministry of Labour notices."
+            "Indian Supreme Court decisions distinguish restrictions during employment from "
+            "post-termination restraints. A phrase match alone cannot decide enforceability."
         ),
     ),
 
@@ -173,12 +168,11 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.NON_COMPETE,
         risk_level=RiskLevel.HIGH,
-        name="Founder Global Non-Compete & Lock-In Trap (M&A Restraint)",
+        name="Founder non-compete",
         description=(
-            "Forces founders and selling shareholders in an M&A transaction to agree to multi-year, "
-            "worldwide non-compete covenants covering any business segment currently or prospectively "
-            "contemplated by the acquirer. While Section 27 Exception 1 permits reasonable goodwill non-competes, "
-            "unlimited global scope or perpetual durations are treated as unreasonable restraints."
+            "A founder or seller restriction may cover a wide territory, long duration or business "
+            "activities beyond the sold business. The treatment depends on governing law, sale-of-goodwill "
+            "context, scope and the parties' roles."
         ),
         legal_basis=(
             "Section 27 Exception 1, Indian Contract Act 1872 (Sale of Goodwill); "
@@ -200,28 +194,27 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
             "restraint of trade",
         ],
         plain_english=(
-            "The buyer wants to ban the founders from working, advising, or starting any tech company "
-            "anywhere in the world for 5+ years, even in future hypothetical fields the buyer might enter."
+            "The restriction may cover future business, a wide territory or a long period. "
+            "Those details need to be checked against the transaction and governing law."
         ),
         mitigation=(
-            "Limit non-compete strictly to the exact core product line of the Target at closing, "
-            "cap duration to a reasonable market period (e.g. 18-24 months), and restrict geography to specific active markets."
+            "Check the restricted business, territory, duration, passive-investment carve-outs, "
+            "post-closing role and sale-of-goodwill context with qualified counsel."
         ),
         historical_precedent=(
-            "Indian courts uphold sale of goodwill non-competes under Exception 1 to Section 27 only if "
-            "reasonable in duration, territory, and product scope; worldwide or overly speculative bans are routinely struck down."
+            "The phrase match is a prompt to review the covenant, not a prediction about how a court will rule."
         ),
     ),
 
     # BYJU'S / EdTech / IT Service Bond & Liquidated Damages Trap
     ClausePattern(
         category=ClauseCategory.PENALTY,
-        risk_level=RiskLevel.CRITICAL,
-        name="Service Bond & Training Cost Liquidated Damages Trap (Section 74 ICA)",
+        risk_level=RiskLevel.MEDIUM,
+        name="Service bond",
         description=(
-            "Forces employees, sales associates, or trainees to sign a mandatory service bond (1–3 years) "
-            "backed by exorbitant liquidated damages (₹2,00,000 to ₹5,00,000+) or salary forfeiture for early "
-            "resignation, falsely labelled as training cost reimbursement without proof of actual expenses."
+            "A service bond may require repayment if someone leaves before a stated date. "
+            "Review the trigger, amount, calculation, evidence of loss, training costs and governing law. "
+            "A phrase match does not establish that the amount is invalid or recoverable."
         ),
         legal_basis=(
             "Section 74, Indian Contract Act 1872 (compensation for breach where penalty stipulated); "
@@ -245,19 +238,16 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
             "withholding of experience letter",
         ],
         plain_english=(
-            "If you quit before their lock-in period (e.g. 1 or 2 years), they demand you pay hundreds "
-            "of thousands of rupees for 'training'. Under Indian law, companies cannot impose arbitrary penalties; "
-            "they can only claim actual, reasonable, documented expenses incurred specifically on you."
+            "Leaving early may trigger a repayment demand. Whether it can be enforced, and how much "
+            "may be recoverable, depends on the contract, evidence, reasonable compensation and applicable law."
         ),
         mitigation=(
-            "Section 74 ICA permits only reasonable compensation for proven actual losses, never in terrorem "
-            "punitive bonds. Demand proof of third-party external training costs, ensure proration over time, "
-            "and eliminate any retention of educational certificates or experience letters."
+            "Ask for the calculation, supporting costs, time-based reduction, trigger events and any "
+            "salary or document-withholding provisions. Have the clause reviewed under the governing law."
         ),
         historical_precedent=(
-            "EdTech giant BYJU'S and several IT body-shops faced widespread labour complaints for enforcing "
-            "onerous employment bonds of ₹2-3 Lakhs on entry-level Business Development Associates (BDAs) "
-            "who resigned during toxic sales sprints."
+            "Section 74 does not make every liquidated-damages clause invalid. Courts assess reasonable "
+            "compensation; in some cases a genuine pre-estimate may be considered even when exact loss is difficult to prove."
         ),
     ),
 
@@ -265,7 +255,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.INDEMNITY,
         risk_level=RiskLevel.CRITICAL,
-        name="Off-Balance Sheet SPE / Shadow Guarantee Indemnity (Enron SPE Trap)",
+        name="Off-balance-sheet indemnity",
         description=(
             "Hidden covenants indemnifying special purpose entities (SPEs/SPVs), off-balance-sheet vehicles, "
             "or executive-controlled partnerships against debt defaults, asset devaluations, or financing shortfalls, "
@@ -311,7 +301,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.GOVERNANCE_CONTROL,
         risk_level=RiskLevel.CRITICAL,
-        name="Founder Super-Voting Rights & Asymmetric Golden Handcuffs (WeWork Trap)",
+        name="Super-voting rights",
         description=(
             "Multi-class equity structure granting founders 10:1 or 20:1 super-voting rights, vetoes over M&A, "
             "and massive golden handcuff buyouts or consulting fees upon change of control, leaving minority "
@@ -361,7 +351,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.CHANGE_OF_CONTROL,
         risk_level=RiskLevel.CRITICAL,
-        name="SEBI SAST Mandatory Open Offer Trigger (Takeover Threshold Trap)",
+        name="Mandatory open offer",
         description=(
             "M&A or investment agreement granting voting rights, call options, affirmative voting covenants, "
             "tag/drag along rights, or board nomination rights that cross the 25% threshold or confer 'control' "
@@ -406,7 +396,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.RELATED_PARTY,
         risk_level=RiskLevel.CRITICAL,
-        name="Undisclosed Related Party Transaction & Section 188 Compliance Trap",
+        name="Related-party transaction",
         description=(
             "Contract entered into with a related party (entity where a director, promoter, or key manager has an "
             "interest) without prior Audit Committee approval, Board resolution, or shareholder approval under Section 188. "
@@ -456,7 +446,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.COMPETITION_ANTITRUST,
         risk_level=RiskLevel.CRITICAL,
-        name="Competition Act Deal Value Threshold (DVT ₹2000 Cr) Gun-Jumping Trap",
+        name="Merger filing threshold",
         description=(
             "M&A transaction exceeding the Deal Value Threshold (DVT) of ₹2,000 Crore (~$240M) where the target enterprise "
             "has Substantial Business Operations (SBO) in India, closing without prior merger clearance from the "
@@ -500,7 +490,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.DATA_PRIVACY,
         risk_level=RiskLevel.CRITICAL,
-        name="DPDP Act 2023 Data Fiduciary Statutory Liability & Cross-Border Trap",
+        name="Data privacy and transfers",
         description=(
             "Clause attempting to shift statutory personal data breach fines (up to ₹250 Crore) from the Data Fiduciary "
             "onto the Data Processor via unlimited indemnification, or permitting cross-border transfer of sensitive "
@@ -544,7 +534,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.CONFIDENTIALITY,
         risk_level=RiskLevel.CRITICAL,
-        name="Perpetual Non-Disparagement Gag Clause vs POSH Act 2013",
+        name="Non-disparagement",
         description=(
             "Broad gag order or perpetual non-disparagement clause prohibiting the employee from ever making negative "
             "statements, reporting workplace misconduct, or filing harassment complaints, violating statutory rights under "
@@ -587,7 +577,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.SALARY_COMPENSATION,
         risk_level=RiskLevel.HIGH,
-        name="Phantom Equity Clawback & Retention Bonus Forfeiture Trap",
+        name="Phantom equity clawback",
         description=(
             "Clause allowing the company to claw back vested equity-linked bonuses, SARs (Stock Appreciation Rights), "
             "or signing bonuses if the employee resigns within 12–36 months, combined with broad negative covenants "
@@ -628,7 +618,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.AUTO_RENEWAL,
         risk_level=RiskLevel.HIGH,
-        name="Negative Option Billing & Zombie Subscription Trap",
+        name="Auto-renewal billing",
         description=(
             "Auto-renewal trap where a free trial or recurring subscription automatically renews perpetually with "
             "intentionally cumbersome cancellation flows (dark patterns), requiring certified physical mail or phone calls "
@@ -670,7 +660,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.UNILATERAL_MODIFICATION,
         risk_level=RiskLevel.CRITICAL,
-        name="Unilateral Terms & Price Escalation (Continuous Modification Trap)",
+        name="Unilateral changes",
         description=(
             "Service provider reserves the unfettered right to modify terms, service tiers, or recurring subscription prices "
             "at any time, with continued use deemed irrevocable acceptance without affirmative consent or pro-rated refunds."
@@ -718,7 +708,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.WAIVER,
         risk_level=RiskLevel.HIGH,
-        name="Forced Class Action Waiver & Collective Redress Ban",
+        name="Class-action waiver",
         description=(
             "Strips consumers and employees of the right to participate in class actions, representative public interest "
             "litigation, or consolidated arbitrations, requiring every customer to litigate separately at prohibitive individual cost."
@@ -762,7 +752,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.TERMINATION,
         risk_level=RiskLevel.HIGH,
-        name="Termination for Convenience (Short Notice)",
+        name="Termination without cause",
         description=(
             "Allows the counterparty to terminate the contract without cause on extremely short notice (< 30 days), "
             "stripping revenue predictability and project security."
@@ -790,7 +780,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.TERMINATION,
         risk_level=RiskLevel.CRITICAL,
-        name="Asymmetric Termination Rights",
+        name="Unequal termination rights",
         description=(
             "Only one party holds termination rights, leaving the counterparty locked in with zero exit options."
         ),
@@ -812,7 +802,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.LIABILITY,
         risk_level=RiskLevel.CRITICAL,
-        name="Uncapped Unlimited Liability",
+        name="Uncapped liability",
         description=(
             "No ceiling on damages the signing party must pay, risking catastrophic enterprise financial ruin."
         ),
@@ -839,7 +829,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.LIMITATION_OF_LIABILITY,
         risk_level=RiskLevel.HIGH,
-        name="One-Sided Limitation of Liability",
+        name="One-sided liability cap",
         description="Caps liability only for the drafter while leaving the other party completely exposed.",
         legal_basis="UK UCTA 1977 §2; UCC §2-719; Indian Contract Act §28",
         red_flag_phrases=[
@@ -859,7 +849,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.INDEMNITY,
         risk_level=RiskLevel.CRITICAL,
-        name="Broad Third-Party Indemnification",
+        name="Third-party indemnity",
         description="Obligates you to pay for any third-party claims against the company, even if only tangentially related.",
         legal_basis="Indian Contract Act §§ 124–125; UK Civil Liability (Contribution) Act 1978",
         red_flag_phrases=[
@@ -880,7 +870,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.IP_OWNERSHIP,
         risk_level=RiskLevel.CRITICAL,
-        name="Broad IP Assignment (Moonlighting Grab)",
+        name="IP assignment",
         description=(
             "Company claims absolute ownership over everything you conceive or create, including personal projects "
             "built on personal time with personal equipment outside work scope."
@@ -908,7 +898,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.SALARY_COMPENSATION,
         risk_level=RiskLevel.HIGH,
-        name="Discretionary Bonus / At-Will Compensation",
+        name="Discretionary compensation",
         description="Bonuses and incentives are defined as purely discretionary, allowing company to withhold earned rewards.",
         legal_basis="Payment of Wages Act 1936; Payment of Bonus Act 1965",
         red_flag_phrases=[
@@ -929,7 +919,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.CHANGE_OF_CONTROL,
         risk_level=RiskLevel.CRITICAL,
-        name="Hidden Change-of-Control Trigger (M&A Deal Breaker)",
+        name="Change of control",
         description="Permits counterparty to terminate or renegotiate immediately upon any ownership or restructuring change.",
         legal_basis="SEBI SAST Regulations 2011; Companies Act 2013 §§ 230–232; FEMA 20(R)/2017",
         red_flag_phrases=[
@@ -951,7 +941,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.DATA_PRIVACY,
         risk_level=RiskLevel.HIGH,
-        name="Broad Data License & Commercialization Clause",
+        name="Broad data licence",
         description="Sweeping perpetual rights to use, share, monetize, or sublicense customer proprietary or personal data.",
         legal_basis="DPDP Act 2023; GDPR Articles 6–7; IT Act 2000 §43A",
         red_flag_phrases=[
@@ -974,7 +964,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.AUTO_RENEWAL,
         risk_level=RiskLevel.MEDIUM,
-        name="Auto-Renewal with Short Cancellation Window",
+        name="Auto-renewal",
         description="Contract auto-renews for another full period unless cancelled in an unreasonably narrow notice window.",
         legal_basis="Consumer Protection Act 2019; EU Consumer Rights Directive 2011/83",
         red_flag_phrases=[
@@ -995,7 +985,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.GOVERNING_LAW,
         risk_level=RiskLevel.MEDIUM,
-        name="Unfavourable Distant Governing Law & Jurisdiction",
+        name="Governing law and venue",
         description="Forces disputes to be heard in a distant foreign jurisdiction, making enforcement prohibitively expensive.",
         legal_basis="Civil Procedure Code 1908 §20; Brussels Regulation (EU)",
         red_flag_phrases=[
@@ -1017,7 +1007,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.ASSIGNMENT,
         risk_level=RiskLevel.MEDIUM,
-        name="Unilateral Assignment Right",
+        name="Unilateral assignment",
         description="Allows company to transfer contract rights and obligations to third parties without your consent.",
         legal_basis="Indian Contract Act §37; Transfer of Property Act §6",
         red_flag_phrases=[
@@ -1036,7 +1026,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.PENALTY,
         risk_level=RiskLevel.HIGH,
-        name="Disproportionate Penal Liquidated Damages",
+        name="Liquidated damages",
         description="Penalties stipulated for minor infractions wildly exceed any genuine pre-estimate of loss.",
         legal_basis="Indian Contract Act §74; Dunlop Pneumatic Tyre Co v New Garage [1915 HL]",
         red_flag_phrases=[
@@ -1058,7 +1048,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.FORCE_MAJEURE,
         risk_level=RiskLevel.MEDIUM,
-        name="One-Sided Broad Force Majeure",
+        name="Force majeure",
         description="Excessively broad force majeure definitions that excuse only the drafter's performance.",
         legal_basis="Indian Contract Act §56; Energy Watchdog v. CERC [2017 SC]",
         red_flag_phrases=[
@@ -1079,7 +1069,7 @@ CLAUSE_KNOWLEDGE_BASE: List[ClausePattern] = [
     ClausePattern(
         category=ClauseCategory.WAIVER,
         risk_level=RiskLevel.MEDIUM,
-        name="Broad Statutory Rights Waiver",
+        name="Statutory rights waiver",
         description="Attempts to force waiver of non-waivable statutory rights (e.g., minimum wage, POSH, consumer court access).",
         legal_basis="Indian Contract Act §23; Consumer Protection Act 2019 §49",
         red_flag_phrases=[
