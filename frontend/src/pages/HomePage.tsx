@@ -8,7 +8,7 @@ import DemoContractsSelector from '@/components/DemoContractsSelector'
 
 const stats = [
   { label: 'Evidence', value: 'Source-linked' },
-  { label: 'Packet review', value: '2–8 documents' },
+  { label: 'Compare', value: '2–8 documents' },
   { label: 'Integrity', value: 'Structural checks' },
   { label: 'Reporting', value: 'PDF + JSON' },
 ]
