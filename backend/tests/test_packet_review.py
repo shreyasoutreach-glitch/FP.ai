@@ -139,3 +139,28 @@ async def test_packet_review_api_requires_completed_analysis(client, test_db_ses
     )
     assert response.status_code == 409
     assert "Unanalysed document" in response.json()["detail"]["documents_to_analyse"]
+
+
+
+def test_detects_conflicting_terms_inside_one_document_with_both_evidence_spans():
+    docs = [
+        {
+            "id": "single-agreement",
+            "name": "Employment Agreement",
+            "text": (
+                "Either party may terminate by giving thirty days written notice. "
+                "The employee must give sixty days written notice before resignation."
+            ),
+        }
+    ]
+    result = compare_contract_packet(docs)
+    variation = next(
+        item for item in result["variations"]
+        if item["fact_type"] == "notice_period_days"
+    )
+
+    assert variation["same_document_variation"] is True
+    assert variation["status"] == "intra_document_variation"
+    assert variation["documents_with_multiple_values"] == ["single-agreement"]
+    assert {item["normalized_value"] for item in variation["documents"]} == {"30", "60"}
+    assert all(item["excerpt"] for item in variation["documents"])
