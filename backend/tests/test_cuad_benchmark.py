@@ -17,14 +17,14 @@ def test_category_is_read_from_cuad_question_id():
 
 def test_answer_spans_supports_squad_and_columnar_formats():
     context = "The supplier has uncapped liability for all claims."
-    squad = {"answers": [{"text": "uncapped liability", "answer_start": 18}]}
+    squad = {"answers": [{"text": "uncapped liability", "answer_start": 17}]}
     columnar = {
         "answers": {
             "text": ["uncapped liability"],
             "answer_start": [18],
         }
     }
-    assert answer_spans(squad, context) == [(18, 36, "uncapped liability")]
+    assert answer_spans(squad, context) == [(17, 35, "uncapped liability")]
     assert answer_spans(columnar, context) == [(18, 36, "uncapped liability")]
 
 
