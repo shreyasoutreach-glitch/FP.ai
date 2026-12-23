@@ -154,20 +154,15 @@ class FPMLEngine:
 
     def _compute_hybrid_fallback_vectors(self, texts: List[str]) -> np.ndarray:
         """
-        High-dimensional hybrid TF-IDF + Character n-gram vectorizer.
-        Extracts both semantic word stems and syntactic subword structures
-        to create consistent, normalized embeddings across the corpus.
+        Document-local hybrid TF-IDF + character n-gram features.
+        Useful for within-document grouping only; each document fits its own
+        vocabulary, so vectors are not comparable across contracts.
         """
         from sklearn.feature_extraction.text import TfidfVectorizer
 
-        # Seed the vocabulary with key legal phrases from knowledge base to ensure
-        # critical fine print terms are heavily represented in the vector space
-        seed_vocab = set()
-        for p in CLAUSE_KNOWLEDGE_BASE:
-            seed_vocab.update(p.name.lower().split())
-            for phrase in p.red_flag_phrases:
-                seed_vocab.update(phrase.lower().split())
-
+        # These features are fitted within one document and are used only for
+        # within-document clustering/outlier exploration. They are not a shared,
+        # trained cross-document representation.
         # Clean texts
         cleaned_texts = [re.sub(r"\s+", " ", t).strip() for t in texts]
 
@@ -268,41 +263,48 @@ class FPMLEngine:
 
     def _pattern_match(self, text: str) -> Tuple[Optional[ClausePattern], List[str], float]:
         """
-        Match text against the rich statutory and historical knowledge base.
-        Returns (best_pattern, matched_red_flags, heuristic_match_strength).
+        Match exact phrase signals against the curated knowledge base.
+
+        Only phrases belonging to the winning pattern are returned as evidence.
+        Matching uses word boundaries so a short token cannot trigger inside a
+        different word. This remains a screening rule, not a legal conclusion.
         """
-        text_lower = text.lower()
-        best_pattern = None
+        normalized_text = re.sub(r"\\s+", " ", text).strip().casefold()
+        best_pattern: Optional[ClausePattern] = None
         best_score = 0.0
-        all_matched_flags = []
+        best_flags: list[str] = []
 
         for pattern in CLAUSE_KNOWLEDGE_BASE:
-            matched_in_pattern = []
+            matched_in_pattern: list[str] = []
             for phrase in pattern.red_flag_phrases:
-                phrase_lower = phrase.lower()
-                # Direct match or word boundary match
-                if phrase_lower in text_lower:
+                normalized_phrase = re.sub(r"\\s+", " ", phrase).strip().casefold()
+                if not normalized_phrase:
+                    continue
+                phrase_regex = (
+                    r"(?<!\\w)" + re.escape(normalized_phrase) + r"(?!\\w)"
+                )
+                if re.search(phrase_regex, normalized_text):
                     matched_in_pattern.append(phrase)
 
-            if matched_in_pattern:
-                all_matched_flags.extend(matched_in_pattern)
-                # Compute score based on matches and risk priority
-                risk_multiplier = {
-                    RiskLevel.CRITICAL: 1.5,
-                    RiskLevel.HIGH: 1.2,
-                    RiskLevel.MEDIUM: 1.0,
-                    RiskLevel.LOW: 0.8,
-                    RiskLevel.INFO: 0.5,
-                }.get(pattern.risk_level, 1.0)
+            if not matched_in_pattern:
+                continue
 
-                coverage = len(matched_in_pattern) / max(len(pattern.red_flag_phrases), 1)
-                score = (len(matched_in_pattern) * 2.0 + coverage) * risk_multiplier
+            risk_multiplier = {
+                RiskLevel.CRITICAL: 1.5,
+                RiskLevel.HIGH: 1.2,
+                RiskLevel.MEDIUM: 1.0,
+                RiskLevel.LOW: 0.8,
+                RiskLevel.INFO: 0.5,
+            }.get(pattern.risk_level, 1.0)
+            coverage = len(matched_in_pattern) / max(len(pattern.red_flag_phrases), 1)
+            score = (len(matched_in_pattern) * 2.0 + coverage) * risk_multiplier
 
-                if score > best_score:
-                    best_score = score
-                    best_pattern = pattern
+            if score > best_score:
+                best_score = score
+                best_pattern = pattern
+                best_flags = matched_in_pattern
 
-        unique_flags = list(dict.fromkeys(all_matched_flags))
+        unique_flags = list(dict.fromkeys(best_flags))
         match_strength = min(1.0, round(best_score / 3.0, 2)) if best_pattern else 0.0
         return best_pattern, unique_flags, match_strength
 
