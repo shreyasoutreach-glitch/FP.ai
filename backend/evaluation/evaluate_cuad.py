@@ -34,11 +34,10 @@ CUAD_TO_FP = {
     "Governing Law": {"governing_law"},
     "IP Ownership Assignment": {"ip_ownership"},
     "Termination for Convenience": {"termination"},
-    "Uncapped Liability": {"liability", "limitation_of_liability"},
-    "Cap on Liability": {"liability", "limitation_of_liability"},
+    "Uncapped Liability": {"liability"},
+    "Cap on Liability": {"limitation_of_liability"},
     "Liquidated Damages": {"penalty"},
     "Anti-Assignment": {"assignment"},
-    "Post-Termination Services": {"termination"},
     "Renewal Term": {"auto_renewal"},
     "Notice Period to Terminate Renewal": {"auto_renewal", "termination"},
 }
@@ -55,6 +54,16 @@ def category_from_qa(qa: dict[str, Any]) -> str | None:
     if match:
         return match.group(1).strip()
     return None
+
+
+def canonical_category(category: str | None) -> str | None:
+    """Match CUAD category labels without case-sensitive spelling drift."""
+    if not category:
+        return None
+    return next(
+        (known for known in CUAD_TO_FP if known.casefold() == category.casefold()),
+        None,
+    )
 
 
 def answer_spans(qa: dict[str, Any], context: str) -> list[tuple[int, int, str]]:
@@ -173,11 +182,12 @@ def evaluate(data: list[dict[str, Any]], max_documents: int = 0) -> dict[str, An
                 continue
             chunks.append(context)
             for qa in paragraph.get("qas") or []:
-                category = category_from_qa(qa)
-                if not category:
+                raw_category = category_from_qa(qa)
+                if not raw_category:
                     continue
-                if category not in CUAD_TO_FP:
-                    unmapped[category] += 1
+                category = canonical_category(raw_category)
+                if category is None:
+                    unmapped[raw_category] += 1
                     continue
                 category_seen.add(category)
                 for start, end, text in answer_spans(qa, context):
