@@ -162,7 +162,7 @@ function ClauseCard({
               </div>
 
               {/* Mitigation */}
-              <div className="bg-emerald-950/20 border border-emerald-900/30 rounded-lg p-3">
+              <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-3">
                 <h4 className="text-[10px] font-semibold text-green-400 uppercase tracking-wider mb-1 font-mono">
                   Recommended Action / Redline
                 </h4>
@@ -185,7 +185,7 @@ function ClauseCard({
                     {clause.flags.map((f) => (
                       <span
                         key={f}
-                        className="text-xs bg-red-950/40 border border-red-800/40 text-red-300 rounded px-1.5 py-0.5 font-mono"
+                        className="text-xs bg-red-50 border border-red-200 text-red-800 rounded px-1.5 py-0.5 font-mono"
                       >
                         "{f}"
                       </span>
@@ -615,7 +615,7 @@ ${result.recommendations.map((rec, i) => `• ${rec}`).join('\n')}`
                       </div>
                       <p className="text-xs text-fp-muted leading-relaxed font-sans">{risk.explanation}</p>
                       {risk.negotiation_tip && (
-                        <div className="bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-2.5 text-xs text-emerald-300 flex items-start gap-2">
+                        <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-xs text-emerald-800 flex items-start gap-2">
                           <span className="font-bold uppercase text-[10px] text-emerald-400 font-mono shrink-0 mt-0.5">
                             Redline Tip:
                           </span>
@@ -862,7 +862,7 @@ ${result.recommendations.map((rec, i) => `• ${rec}`).join('\n')}`
               )}
 
               {Array.isArray(gemini.hidden_dangers) && gemini.hidden_dangers.length > 0 && (
-                <div className="card border-orange-800/50 bg-orange-950/15 space-y-2">
+                <div className="card border-orange-200 bg-orange-50 space-y-2">
                   <h3 className="font-bold text-sm text-orange-400 flex items-center gap-2 font-mono uppercase tracking-wider">
                     <AlertTriangle className="w-4 h-4" /> Hidden Inconspicuous Traps
                   </h3>
@@ -878,13 +878,13 @@ ${result.recommendations.map((rec, i) => `• ${rec}`).join('\n')}`
               )}
 
               {Array.isArray(gemini.must_remove_clauses) && gemini.must_remove_clauses.length > 0 && (
-                <div className="card border-red-800/50 bg-red-950/15 space-y-2">
+                <div className="card border-red-200 bg-red-50 space-y-2">
                   <h3 className="font-bold text-sm text-red-400 flex items-center gap-2 font-mono uppercase tracking-wider">
                     <Shield className="w-4 h-4" /> Non-Negotiable Deletions (Must Remove)
                   </h3>
                   <div className="space-y-1.5">
                     {gemini.must_remove_clauses.map((c, i) => (
-                      <div key={i} className="text-xs text-red-300 flex items-start gap-2 font-mono">
+                      <div key={i} className="text-xs text-red-800 flex items-start gap-2 font-mono">
                         <span className="text-red-500 font-bold shrink-0">✕</span>
                         <span>{c}</span>
                       </div>
